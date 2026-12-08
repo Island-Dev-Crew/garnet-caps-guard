@@ -15,11 +15,21 @@ The bar indicator renders all four Garnet evidence states explicitly and never c
 
 ## External Dependencies
 
-Install Garnet via the Arch User Repository (`garnet-lang-bin`, providing `/usr/bin/garnet` with GPG-verified `v0.8.5` Linux binaries for both `x86_64` and Apple Silicon `aarch64`):
+Install Garnet `v0.8.5` (Linux `x86_64` or Apple Silicon `aarch64`, `GLIBC_2.34` floor) from the signed GitHub Release (no shell-piped remote installer):
+
+1. Download `garnet-0.8.5-<arch>-unknown-linux-gnu.tar.gz`, `SHA256SUMS`, and `SHA256SUMS.asc` from [Island-Dev-Crew/garnet v0.8.5](https://github.com/Island-Dev-Crew/garnet/releases/tag/v0.8.5) (signing key `7431F1BFAC2A395DE8975A3C3DB8CC713A6BCD50` at `https://garnet-lang.org/garnet-release-keys.asc`).
+2. Verify the Ed25519 signature and SHA-256 checksum, then extract `bin/garnet` onto your `PATH` (for example `~/.local/bin/garnet`):
 
 ```bash
-omarchy pkg aur add garnet-lang-bin
+gpg --verify SHA256SUMS.asc SHA256SUMS
+sha256sum -c --ignore-missing SHA256SUMS
+tar -xzf garnet-0.8.5-x86_64-unknown-linux-gnu.tar.gz
+mkdir -p ~/.local/bin && cp bin/garnet ~/.local/bin/garnet
 ```
+
+*(For Apple Silicon Omarchy hosts, substitute `garnet-0.8.5-aarch64-unknown-linux-gnu.tar.gz`.)*
+
+**Arch Linux `PKGBUILD` mirror (live today):** A matching GPG-verified Arch `PKGBUILD` and `.SRCINFO` are maintained at [Island-Dev-Crew/garnet-lang-bin](https://github.com/Island-Dev-Crew/garnet-lang-bin) and queued for the Arch User Repository (`garnet-lang-bin`) once Arch Linux reopens new AUR account registration.
 
 Python 3 standard library (`python3 -I`) and `git` are used locally by `scripts/garnet-caps-guard-probe.py` on explicit user click or refresh.
 
@@ -44,7 +54,7 @@ omarchy-shell shell rescanPlugins
 - **Left click** toggles the inspection panel (`Panel.qml`) and runs an on-demand probe of the configured repository.
 - **Right click** refreshes the four-state badge directly.
 - **Inspect in TUI** opens a Ghostty terminal via `omarchy-launch-tui` showing verbatim `garnet.diff-caps.machine/1`, `garnet check`, latest `garnet-evidence` `packet.sha256`, and `garnet sandbox --format human` output.
-- Configure `garnetBin` to `"garnet-nightly"` once `garnet-lang-nightly-bin` is installed side-by-side; both Production `v0.8.5` and Nightly speak `garnet.diff-caps.machine/1`.
+- Configure `garnetBin` to `"garnet-nightly"` when a Garnet Nightly binary is installed side-by-side; both Production `v0.8.5` and Nightly speak `garnet.diff-caps.machine/1`.
 
 ## Security & Scope Notice
 
