@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.island-dev-crew.garnet-caps-guard",
+  "name": "Garnet Caps Guard",
+  "version": "0.1.0",
+  "author": "Island Dev Crew <hello@garnet-lang.org>",
+  "description": "Four-state (G/R/U/—) declared capability-diff bar widget and inspection panel for Garnet repositories on Omarchy.",
+  "license": "MIT OR Apache-2.0",
+  "repository": "https://github.com/Island-Dev-Crew/garnet-caps-guard",
+  "tags": ["ai", "quickshell", "security"],
+  "kinds": ["bar-widget"],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Garnet Caps Guard",
+    "description": "Inspect declared Garnet capability diffs (garnet.diff-caps.machine/1) on demand.",
+    "category": "Developer Tools",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}
